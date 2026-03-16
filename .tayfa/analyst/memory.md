@@ -7,17 +7,10 @@ Project: current
 - [2026-03-16 22:26] Session closed. Last task: T011. Last topic: Task T011: Business Process Map for ZPIF Securities UK
 Description: Sostavit polnuyu kartu biznes-processov UK s ZPIF ce
 
-
 ## Recent Work Log
 
-
-- [2026-03-10 22:33] **T005**: Task **T005** is complete. Here is a summary of what was delivered:  ## Deliverable: `docs/uk_reporting_calendar.md`  ### What was built  **Part 1 — CBR Regulatory Reporting Forms (XBRL)** - All 24 XB
-- [2026-03-10 22:49] **T007**: **Task T007 is complete.** Here is a summary of what was delivered:  ---  ## Deliverable: `docs/uk_launch_schedule.md`  ### What was built  A comprehensive step-by-step UK launch schedule for a greenf
-- [2026-03-10 23:00] **T008**: **Task T008 is complete.** Here's a summary of what was delivered:  ---  ## Deliverable: `docs/uk_internal_documents_registry.md`  ### What was built  A complete registry of **29 mandatory internal do
-- [2026-03-10 23:20] **T011**: **Task T011 is complete.** Here's a summary of the deliverable:  ---  ## Deliverable: `docs/architecture/business_processes.md`  **300 lines exactly.** Complete business process map for a ZPIF securit
-
-
-## Sprint S004: IT Architecture: AI-Powered UK
-Completed: 2026-03-10T23:45:59
-
-- ✅ **T011** Business Process Map for ZPIF Securities UK: Created docs/architecture/business_processes.md — 300-line business process map for ZPIF securities UK. 22 detailed process cards across 6 groups: ...
+- [2026-03-16 22:42] **T065**: **Task T065 completed.** Here's a summary:  ## What was done  Split **BP-CLT-02** (Unit Operations) from a single combined card into **3 separate business process cards**, each with full detail as req
+- [2026-03-16 22:52] **T066**: Обе задачи завершены:  - **T065** ✅ — BP-CLT-02 разделён на BP-CLT-02a (подписка на паи), BP-CLT-02b (погашение паёв), BP-CLT-02c (залог паёв) - **T066** ✅ — Добавлен BP-CLT-03 (Выплата дохода пайщика
+- [2026-03-16 22:58] **T069**: **Task T069 completed.** Here's a summary:  ## Deliverable: BP-CLT-05 — Unit Holder General Meeting (Общее собрание владельцев паёв)  ### What was done  Added a new business process **BP-CLT-05** to a
+- [2026-03-16 23:55] **T084**: **Task T084 completed.** Here's a summary:  ## Audit Finding #1 Resolved: Tax Code Art.214.1 added to BP-CLT-03  ### What was done  Added **Tax Code Art.214.1** (lex specialis for PIF income taxation)
+- [2026-03-16 23:58] **T085**: **Task T085 completed.** Here's a summary:  ## Audit Finding #2 Resolved: РБРУ notification added to CLT-04 Phase 1  ### What was done  Added formal РБРУ liquidation notification to **Phase 1** of BP-

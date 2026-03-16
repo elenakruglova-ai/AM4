@@ -3,7 +3,7 @@
 ### Источники: 156-ФЗ, 39-ФЗ, 577-П, 481-П, 482-П, 757-П, 115-ФЗ, 152-ФЗ, 402-ФЗ, 6292-У
 
 > **Связь с другими артефактами:**
-> - `docs/architecture/business_processes.md` (T011) — 23 бизнес-процесса
+> - `docs/architecture/business_processes.md` (T011) — 29 бизнес-процессов (обновлено T077, T078, T079, S016)
 > - `docs/architecture/ai_agents.md` (T012) — 11 ИИ-агентов (AG-00…AG-10)
 > - `docs/uk_reporting_calendar.md` — 15 XBRL-форм, дедлайны 2026
 
@@ -78,6 +78,7 @@
 | `portfolio.declaration` | Хранение и версионирование инвестиционной декларации ЗПИФ |
 | `portfolio.corporate_actions` | Обработка корпоративных событий (дивиденды, купоны, сплиты) |
 | `portfolio.quant_signals` | Интеграция с квант-движком, хранение сигналов |
+| `portfolio.universe` | Approved/Restricted instrument lists (BP-INV-05); screening rules; auto-exclusion engine; Kafka producer for `universe.changes` |
 
 **Схема данных (ключевые таблицы):**
 ```sql
@@ -92,6 +93,13 @@ declaration_limits (id, fund_id, limit_type, asset_class, max_weight, max_issuer
 
 -- Торговые сигналы
 quant_signals (id, security_id, signal_type, score, generated_at, agent_id, rationale)
+
+-- Скрининг инструментов (BP-INV-05)
+asset_universe (id, security_id, fund_id, status ENUM('APPROVED','RESTRICTED','PENDING'),
+  exclusion_reason VARCHAR, exclusion_source VARCHAR, last_screened_at TIMESTAMP,
+  adv_30d NUMERIC, credit_rating VARCHAR, listed_exchange VARCHAR, created_at, updated_at)
+universe_events (id, security_id, fund_id, event_type VARCHAR, old_status, new_status,
+  reason TEXT, source VARCHAR, agent_id VARCHAR, created_at TIMESTAMP)
 ```
 
 **Агенты:** AG-01 (read/write), AG-02 (read), AG-04 (read/write позиции), AG-06 (read для отчётности)
@@ -197,6 +205,7 @@ order_audit (id, order_id, old_status, new_status, changed_by, reason, ts)
 | `backoffice.corporate_actions` | Учёт дивидендов, купонов, погашений (НРД Corporate Actions Feed) |
 | `backoffice.fee_engine` | Начисление вознаграждений УК/РБРУ/регистратора/аудитора |
 | `backoffice.unit_accounting` | Субсчета по каждому пайщику: количество паёв, стоимость |
+| `backoffice.income_distribution` | BP-CLT-03: расчёт распределяемого дохода ЗПИФ (дивиденды, купоны); сумма на пай; проводки распределения по 577-П; передача в SYS-05 для НДФЛ |
 
 **Схема данных (577-П compliant):**
 ```sql
@@ -239,6 +248,7 @@ unit_holder_accounts (id, holder_id, units_held, avg_cost, date)
 | `accounting.tax_engine` | Налог на прибыль, НДС, декларации |
 | `accounting.bank_integration` | Клиент-банк: платёжные поручения, выписки |
 | `accounting.primary_docs` | Учёт первичных документов (акты, счета-фактуры) |
+| `accounting.ndfl_unit_holders` | BP-CLT-03: расчёт налоговой базы по спецрежиму ПИФ (НК РФ ст.214.1 §§4–7, §10 — надбавка/скидка); удержание НДФЛ (УК = налоговый агент, ст.226.1; ставки по ст.224); формирование 6-НДФЛ → ФНС |
 
 **Интеграция с другими системами:**
 - ← SYS-04: вознаграждение УК (доход от ДУ) → проводка в 1С
@@ -337,6 +347,7 @@ unit_holder_accounts (id, holder_id, units_held, avg_cost, date)
 | `dms.retention` | Политики хранения (577-П: 5 лет; 402-ФЗ: 5 лет) |
 | `dms.templates` | Шаблоны юридических документов (ПДУ, договора, приказы) |
 | `dms.edo_gateway` | Интеграция с Диадок/СБИС для внешних контрагентов |
+| `dms.meeting_protocols` | BP-CLT-05: оформление протокола общего собрания пайщиков ЗПИФ; КЭП-подпись HiL; хранение повестки, бюллетеней, протокола (5 лет, 402-ФЗ ст.29) |
 | `dms.cbr_correspondence` | Отслеживание переписки с ЦБ РФ |
 
 **Хранение по категориям:**
@@ -375,6 +386,7 @@ unit_holder_accounts (id, holder_id, units_held, avg_cost, date)
 | `crm.unit_subscription` | BP-CLT-02a: заявки на подписку паёв в период формирования ЗПИФ |
 | `crm.unit_redemption` | BP-CLT-02b: обработка погашения паёв при прекращении фонда |
 | `crm.unit_pledge` | BP-CLT-02c: регистрация / снятие залога паёв (взаимодействие с регистратором) |
+| `crm.general_meeting` | BP-CLT-05: уведомление пайщиков о созыве общего собрания (≥30 к.д.); рассылка бюллетеней; приём и подсчёт голосов; публикация итогов голосования (156-ФЗ ст.18) |
 | `crm.questionnaire` | Инвестиционный профиль (482-П §1.4–1.6) |
 
 ---
@@ -660,9 +672,9 @@ graph LR
 
 | Параметр | Значение |
 |----------|----------|
-| **Назначение** | Подача налоговых деклараций; сверка расчётов; НДФЛ пайщиков |
-| **Системы-источники** | SYS-05 Accounting |
-| **Агент** | AG-09 CFO |
+| **Назначение** | Подача налоговых деклараций; сверка расчётов; НДФЛ пайщиков (BP-CLT-03: УК = налоговый агент) |
+| **Системы-источники** | SYS-05 Accounting (+ SYS-04 Back-Office для расчёта дохода по BP-CLT-03) |
+| **Агент** | AG-09 CFO (НДФЛ, декларации); AG-04 Back-Office (расчёт дохода пайщиков) |
 
 **Подключения:**
 
