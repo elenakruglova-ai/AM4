@@ -1,0 +1,42 @@
+# Бэклог
+
+**Бэклог** — хранилище идей и будущих задач. Промежуточный шаг между идеей и формальной задачей спринта.
+
+## Основные команды
+
+```bash
+# Просмотр
+python .tayfa/common/backlog_manager.py list
+python .tayfa/common/backlog_manager.py list --priority high
+
+# Добавить
+python .tayfa/common/backlog_manager.py add "Название идеи"   --description "Описание"   --priority medium
+
+# Отметить для спринта
+python .tayfa/common/backlog_manager.py toggle B001
+
+# Просмотр отмеченных
+python .tayfa/common/backlog_manager.py next-sprint
+
+# Удалить
+python .tayfa/common/backlog_manager.py remove B001
+```
+
+## Приоритеты
+
+| Приоритет | Когда использовать |
+|----------|-------------|
+| **high** | Критично для бизнеса, запрошено пользователем |
+| **medium** | Полезно, не срочно |
+| **low** | Хорошо иметь, можно отложить |
+
+## Workflow
+
+1. Сотрудник добавляет идею в бэклог
+2. Boss просматривает и расставляет приоритеты
+3. Boss отмечает элементы флагом `next_sprint`
+4. При создании спринта — элементы становятся задачами
+
+## Файл данных
+
+`.tayfa/common/backlog.json`
