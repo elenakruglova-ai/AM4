@@ -164,6 +164,7 @@ Event detected (rating downgrade / delisting / sanctions hit)
 | Stock split / consolidation | Ex-date from NSD | On effective date | Adjust quantity; recalculate avg cost per share | Per-unit price adjusts, total value neutral |
 | Bonus shares (доп. акции) | Record date from NSD | On delivery date | Dr: Securities at zero cost, Cr: Securities (quantity adj) | Neutral (cost basis distributed) |
 | Rights issue | Subscription period | On exercise/lapse | If exercised: Dr: Securities, Cr: Cash; if lapsed: expense | Varies |
+| Conversion (mandatory/voluntary) | NSD notification (mandatory: effective date; voluntary: election period) | On effective/settlement date | Dr: New Securities (at fair value), Cr: Old Securities (at book value); recognize gain/loss if FV ≠ BV (577-P §3.1) | Neutral if mandatory at market terms; may change if conversion ratio implies premium/discount |
 
 **Processing workflow:**
 ```
@@ -412,7 +413,7 @@ Phase 7 — CBR DEREGISTRATION (AG-06 + AG-08 + HiL)
 | Field | Value |
 |-------|-------|
 | **Description** | End-to-end management of ZPIF unit holder general meeting (очное заседание или заочное голосование): (1) convocation decision (UK initiative or written request from ≥10% unit holders); (2) notification to all registered unit holders (≥30 calendar days before meeting); (3) agenda preparation and distribution with CBR-required materials; (4) voting (in-person session, remote participation, or absentee ballot — заочное голосование); (5) protocol signing (КЭП); (6) voting results report to unit holders; (7) protocol copy to specdep RBRU (≤3 bd); (8) if PDU amendments approved — filing to CBR (≤15 bd) |
-| **Inputs** | Convocation trigger: (a) UK management decision [initiative], (b) written request from ≥10% unit holders with proposed agenda (156-FZ Art.18 §2, §7); unit holder registry (list for notification); proposed agenda items per Art.18 §9 (PDU changes, UK transfer, early termination/extension); PDU terms; RBRU specdep contact |
+| **Inputs** | Convocation trigger: (a) UK management decision [initiative], (b) written request from ≥10% unit holders with proposed agenda (156-FZ Art.18 §2, §7); unit holder registry (list for notification); proposed agenda items per Art.18 §9 (PDU changes, UK transfer, early termination/**fund term extension**); PDU terms (incl. current expiry date and voting threshold — typically ≥75% supermajority for extension); RBRU specdep contact |
 | **Outputs** | Meeting notice to all registered unit holders (≥30 days before); agenda package with CBR-required materials; voting ballots (бюллетени); signed meeting protocol with КЭП; voting results report (отчёт об итогах голосования, Art.18 §11.1); protocol copy → RBRU (≤3 bd, Art.18 §12); PDU amendment filing → CBR (≤15 bd, Art.18 §12.1, if applicable); ledger entry (577-P) |
 | **Frequency** | Per event (UK initiative or unit holder request); typically 0–2 per year |
 | **Regulations** | 156-FZ Art.18 (general meeting procedure for ZPIF); §2 (convocation by UK or ≥10% unit holders); §7 (request must contain agenda); §8 (notification ≥30 days, CBR-required materials); §9 (competence: PDU changes, UK transfer, termination/extension); §10 (in-person or absentee voting); §11 (majority vote of total outstanding units); §11.1 (voting results report); §12 (protocol to specdep ≤3 bd); §12.1 (PDU amendments to CBR ≤15 bd) |
@@ -423,6 +424,13 @@ Phase 7 — CBR DEREGISTRATION (AG-06 + AG-08 + HiL)
 ```
 1. CONVOCATION (AG-07 + AG-08)
    → Trigger: UK initiative OR written request from ≥10% unit holders
+   → Common agenda scenarios:
+     (a) Fund term extension (продление срока ДУ ЗПИФ) — most common for ZPIF;
+         typically requires ≥75% supermajority if PDU specifies (Art.18 §11);
+         must be convened BEFORE PDU expiry to avoid automatic termination (Art.30 §5)
+     (b) PDU amendments (investment declaration, fee changes, etc.)
+     (c) Transfer of management to another UK
+     (d) Early termination of the fund
    → AG-07 validates request (Art.18 §7: must contain agenda)
    → AG-08 prepares meeting convocation decision (КЭП-signed)
    → AG-07 fixes record date → requests unit holder list from Registrar

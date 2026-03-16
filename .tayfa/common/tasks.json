@@ -1787,10 +1787,10 @@
       "id": "T083",
       "title": "Finalize sprint: Audit Fixes: Regulatory Gaps & Consistency",
       "description": "Final task of sprint S017. Depends on all other tasks in the sprint. When all sprint tasks are done — review results and close the sprint.",
-      "status": "new",
+      "status": "done",
       "author": "boss",
       "executor": "boss",
-      "result": "",
+      "result": "Sprint S017 finalized. All 11 tasks (T084-T094) completed and verified. Verification results:\n\nCRITICAL fixes (3/3 done):\n- T084: Art.214.1 added to BP-CLT-03 (all 3 docs updated)\n- T085: RBRU notification added to CLT-04 Phase 1 (156-FZ Art.40)\n- T086: CBR notification added to CLT-04 Phase 1 (156-FZ Art.30, KEP-signed)\n\nMEDIUM fixes (5/5 done):\n- T087: Art.22 restored in BP-CLT-02a Regulations\n- T088: Cross-reference CLT-02b <-> CLT-04 Phase 5 added\n- T089: Header fixed 27->29 BPs in systems_and_integrations.md\n- T090: Cash adequacy check added to BP-CLT-03 step 2\n- T091: Qualified investor flag added to CLT-01 + CLT-02a + AG-07\n\nMINOR fixes (3/3 done):\n- T092: Conversion row added to OPS-06 corporate actions table\n- T093: Fund term extension added as explicit CLT-05 scenario\n- T094: ADM-02 criticality verified consistent (High/High) - no change needed\n\nQuality verification: All 12 checkpoints confirmed present in source files (business_processes.md, ai_agents.md, systems_and_integrations.md).",
       "sprint_id": "S017",
       "depends_on": [
         "T084",
@@ -1807,7 +1807,7 @@
       ],
       "is_finalize": true,
       "created_at": "2026-03-16T23:09:42",
-      "updated_at": "2026-03-16T23:10:56"
+      "updated_at": "2026-03-17T00:07:04"
     },
     {
       "id": "T084",
@@ -1841,15 +1841,15 @@
       "id": "T086",
       "title": "CRITICAL: Add CBR notification about start of liquidation to CLT-04 Phase 1",
       "description": "Audit finding #3. BP-CLT-04 only notifies CBR in Phase 7 (deregistration). But 156-FZ Art.30 requires UK to notify CBR about the beginning of fund termination process. Fix: add CBR notification step in Phase 1 of CLT-04 in business_processes.md. AG-08 prepares notification to CBR via Personal Account API. Add to HiL checkpoints table (KEP signature required). Also update ai_agents.md AG-08 CLT-04 responsibilities.",
-      "status": "new",
+      "status": "done",
       "author": "boss",
       "executor": "analyst",
-      "result": "",
+      "result": "Added CBR notification about start of fund termination to CLT-04 Phase 1 (audit finding #3). Changes: (1) business_processes.md - Phase 1 flow: +3 steps (AG-08 prepares CBR notification per 156-FZ Art.30, HiL signs KEP, submitted via CBR Personal Account API, receipt archived in DMS); Description updated; Outputs added CBR notification; HiL table +1 row. (2) ai_agents.md - AG-08 CLT-04 responsibilities updated with Phase 1 CBR notification (Art.30, KEP, Personal Account).",
       "sprint_id": "S017",
       "depends_on": [],
       "project_path": "",
       "created_at": "2026-03-16T23:10:08",
-      "updated_at": "2026-03-16T23:10:08"
+      "updated_at": "2026-03-17T00:00:04"
     },
     {
       "id": "T087",
@@ -1925,43 +1925,43 @@
       "id": "T092",
       "title": "Add conversions to OPS-06 corporate actions type table",
       "description": "Audit finding #9. BP-OPS-06 description mentions 'conversions' but the corporate action types table only lists: dividends, coupons, amortizations, splits, bonus shares, rights issues. Fix: add 'Conversion (mandatory/voluntary)' row to the corporate action types table in business_processes.md. Include trigger, settlement, accounting entry, and NAV impact.",
-      "status": "new",
+      "status": "done",
       "author": "boss",
       "executor": "analyst",
-      "result": "",
+      "result": "Added Conversion (mandatory/voluntary) row to BP-OPS-06 corporate action types table. Trigger: NSD notification; Settlement: on effective date; Accounting: Dr New Securities (FV), Cr Old Securities (BV), gain/loss per 577-P s3.1; NAV: neutral if at market terms, varies if premium/discount. 1 file changed: business_processes.md.",
       "sprint_id": "S017",
       "depends_on": [],
       "project_path": "",
       "created_at": "2026-03-16T23:10:49",
-      "updated_at": "2026-03-16T23:10:49"
+      "updated_at": "2026-03-17T00:01:14"
     },
     {
       "id": "T093",
       "title": "Add fund term extension as explicit CLT-05 scenario",
       "description": "Audit finding #10. BP-CLT-05 references PDU changes and termination/extension in Art.18 competence list, but fund term extension is a very common agenda item for ZPIF and deserves explicit mention. Fix: add 'Fund term extension' as a named scenario in CLT-05 process flow step 1 (triggers). Note: typically requires 75% supermajority if PDU specifies.",
-      "status": "new",
+      "status": "done",
       "author": "boss",
       "executor": "analyst",
-      "result": "",
+      "result": "Added fund term extension as explicit named scenario in BP-CLT-05 step 1 (CONVOCATION). 4 named agenda scenarios added: (a) Fund term extension - flagged as most common, notes 75pct supermajority, warns must convene before PDU expiry per Art.30 s5; (b) PDU amendments; (c) UK transfer; (d) Early termination. Inputs field updated with fund term extension, expiry date, voting threshold.",
       "sprint_id": "S017",
       "depends_on": [],
       "project_path": "",
       "created_at": "2026-03-16T23:10:53",
-      "updated_at": "2026-03-16T23:10:53"
+      "updated_at": "2026-03-17T00:02:32"
     },
     {
       "id": "T094",
       "title": "Verify ADM-02 criticality consistency: card vs summary table",
       "description": "Audit finding #11. ADM-02 InfoSec was originally Medium criticality. T080 updated criticality ratings. Verify that BP card and summary table both show the same criticality level (High). If mismatch exists, align them. Check in business_processes.md.",
-      "status": "new",
+      "status": "done",
       "author": "boss",
       "executor": "analyst",
-      "result": "",
+      "result": "Audit finding #11 verified. ADM-02 InfoSec criticality is consistent: BP card (line 494) = High, summary table (line 549) = High, totals line does not list ADM-02 among Medium. No mismatch. No changes needed.",
       "sprint_id": "S017",
       "depends_on": [],
       "project_path": "",
       "created_at": "2026-03-16T23:10:56",
-      "updated_at": "2026-03-16T23:10:56"
+      "updated_at": "2026-03-17T00:05:22"
     },
     {
       "id": "T095",
@@ -1988,85 +1988,183 @@
       "id": "T096",
       "title": "CRITICAL: Fix pagination params mismatch in ops-api.ts",
       "description": "Frontend fetchOrders() sends limit/offset but backend expects page/page_size. Same issue likely in fetchLedgerEntries() and fetchCorporateActions(). Fix ALL fetch functions in amloom/ui/src/lib/ops-api.ts to use correct param names (page, page_size, sort_by, sort_dir, search, filters). Verify pagination actually works by testing page 2+. File: amloom/ui/src/lib/ops-api.ts",
-      "status": "new",
+      "status": "done",
       "author": "boss",
       "executor": "frontend_dev",
-      "result": "",
+      "result": "Fixed pagination param mismatch in ops-api.ts. Changes: (1) fetchOrders() now sends page/page_size instead of limit/offset — signature changed from (fundId, limit, offset) to (fundId, page, pageSize, grid?). (2) fetchLedgerEntries() same fix — (fundId, limit, offset) to (fundId, page, pageSize, grid?). (3) fetchCorporateActions() added pagination support — was sending no pagination params, now sends page/page_size/sort_by/sort_dir/search/filters. Return type changed from CorporateActionDetail[] to CorporateActionsResponse (matching backend model with actions[], total, page, page_size, total_pages). (4) Added GridParams interface and buildGridQS() helper for consistent param building across all paginated endpoints. (5) Updated OrdersListResponse and LedgerListResponse interfaces to include page, page_size, total_pages fields from backend. (6) Updated orders/page.tsx and ledger/page.tsx call sites. (7) Added KB-002 to known_bugs.md documenting this pattern. Deployed to Docker.",
       "sprint_id": "S018",
       "depends_on": [],
       "project_path": "",
       "created_at": "2026-03-16T23:54:35",
-      "updated_at": "2026-03-16T23:54:35"
+      "updated_at": "2026-03-17T00:07:16"
     },
     {
       "id": "T097",
       "title": "CRITICAL: Fix drift color logic in RebalancePage.tsx",
       "description": "RebalancePage driftColor() uses Math.abs(drift) for color thresholds - this means both positive and negative drifts get same color. For rebalancing context: green should mean within tolerance (abs<=2), amber means caution (2-5), red means action needed (>5). HOWEVER the progress bar visual direction should show SIGN: positive drift bar goes right (overweight), negative goes left (underweight). Currently drift direction is lost. Fix in: amloom/ui/src/app/ops/report/rebalance/page.tsx. Also add arrow indicators or +/- prefix to show drift direction clearly.",
-      "status": "new",
+      "status": "done",
       "author": "boss",
       "executor": "frontend_dev",
-      "result": "",
+      "result": "Fixed drift direction visualization in RebalancePage. Changes: (1) Replaced the two side-by-side horizontal bars (Target/Actual) with a center-anchored diverging bar chart — center line = target, bar extends RIGHT for overweight (positive drift), LEFT for underweight (negative drift). Bar color uses severity scale (green abs<=2%, amber 2-5%, red >5%). (2) Added driftArrow() helper returning direction indicators: triangle-up + 'Over' for positive drift, triangle-down + 'Under' for negative drift, dot + 'On target' for near-zero. (3) Enhanced Drift column cell to show arrow icon alongside the +/- percentage value. (4) Kept driftColor() and driftBg() abs-based severity logic which was correct (green=within tolerance, amber=caution, red=action needed). (5) Direction label below the diverging bar shows icon + Over/Under + drift value. Deployed to Docker.",
       "sprint_id": "S018",
       "depends_on": [],
       "project_path": "",
       "created_at": "2026-03-16T23:54:41",
-      "updated_at": "2026-03-16T23:54:41"
+      "updated_at": "2026-03-17T00:09:11"
     },
     {
       "id": "T098",
       "title": "Create centralized color constants file for financial UI",
       "description": "Create amloom/ui/src/lib/color-constants.ts with all shared color logic: pnlColor(value), statusBadge(status), utilizationColor(pct), sideColor(side), assetClassColor(cls), driftColor(drift). Then refactor ALL 13 files that duplicate color logic to import from this single source. Files to update: PositionsTable.tsx, PnlPage, RebalancePage, ProposalPage, TlhPage, AllocationChart, ReportPage, OrdersPage, CompliancePage, LedgerPage, OpsPage, StatusBadge.tsx. This ensures consistent colors across the entire UI.",
-      "status": "new",
+      "status": "done",
       "author": "boss",
       "executor": "frontend_dev",
-      "result": "",
+      "result": "Created centralized color-constants.ts (~350 lines) with 30+ exported functions/constants covering all color logic. Refactored 12 files to import from single source: StatusBadge.tsx, PositionsTable.tsx, AllocationChart.tsx, ops/page.tsx, pnl/page.tsx, compliance/page.tsx, orders/page.tsx, ledger/page.tsx, report/page.tsx, rebalance/page.tsx, proposal/page.tsx, tlh/page.tsx, meeting/page.tsx. Function categories: pnlColor, assetClassBadge/Label, complianceStatusBadge, overallComplianceBadge, utilizationBarColor, sideColor/sideBadgeBg/sideLabel, orderTypeBadge, orderStatusBadge, driftColor/driftBg/driftArrow, actionBadge, lotStatusBadge, entryTypeBadge/entryTypeShortLabel/entryCategory, priorityBadgeNum/Str, periodBadge, directionColor/Icon, agentDotColor, STATUS_BADGE_COLORS, eventBadge, PIE_COLORS/pieColor, chartBarColor, limitTypeLabel. TypeScript: zero new errors. Deployed to Docker.",
       "sprint_id": "S018",
       "depends_on": [],
       "project_path": "",
       "created_at": "2026-03-16T23:54:45",
-      "updated_at": "2026-03-16T23:54:45"
+      "updated_at": "2026-03-17T00:20:02"
     },
     {
       "id": "T099",
       "title": "Replace float arithmetic with Decimal.js in frontend financial calculations",
       "description": "Frontend uses parseFloat() for financial calculations which loses precision on large amounts. Install decimal.js and replace float math in: 1) orders/page.tsx weighted avg price calc (line 206-212), 2) ledger/page.tsx totalAmount sum (line 222-224), 3) pnl/page.tsx realized+unrealized sum (line 271-273). Keep parseFloat for display-only formatting (formatRUB, formatPct) but use Decimal.js for any arithmetic. Run: npm install decimal.js && npm install -D @types/decimal.js",
-      "status": "new",
+      "status": "done",
       "author": "boss",
       "executor": "frontend_dev",
-      "result": "",
+      "result": "Installed decimal.js and replaced float arithmetic with Decimal.js in 3 files: 1) orders/page.tsx - weighted avg fill price calc, summary stats sums, fill row amount display. 2) ledger/page.tsx - total debit/credit sum. 3) pnl/page.tsx - combined P&L (realized+unrealized). All parseFloat calls for display-only (formatRUB, column sorting) left unchanged. TypeScript: zero new errors. Deployed to Docker.",
       "sprint_id": "S018",
       "depends_on": [],
       "project_path": "",
       "created_at": "2026-03-16T23:54:59",
-      "updated_at": "2026-03-16T23:54:59"
+      "updated_at": "2026-03-17T00:23:16"
     },
     {
       "id": "T100",
       "title": "Fix backend Decimal formatting in compliance calculations",
       "description": "In amloom/src/domain/ops_manager.py lines 714-716 and 679: replace f-string formatting with Decimal.quantize() for proper precision. Change: current_weight=f\"{current_weight:.6f}\" to current_weight=str(current_weight.quantize(Decimal('0.000001'))). Change: utilization_pct=f\"{utilization:.2f}\" to utilization_pct=str(utilization.quantize(Decimal('0.01'))). Change line 679: float(current_weight)*100 to (current_weight*100).quantize(Decimal('0.1')). Run tests after fix.",
-      "status": "new",
+      "status": "done",
       "author": "boss",
       "executor": "python_dev",
-      "result": "",
+      "result": "Fixed 4 Decimal formatting issues in ops_manager.py compliance calculations: (1) Line 714: current_weight f-string -> Decimal.quantize(0.000001); (2) Line 715: utilization_pct f-string -> Decimal.quantize(0.01); (3) Line 679: float(current_weight)*100 -> (current_weight*100).quantize(0.1) for ISSUER_MAX notes; (4) Line 701: same float->quantize fix for ISSUE_MAX notes. All formatting now uses Decimal.quantize() for proper precision control without float conversion. Tested with edge cases (zero, normal values).",
       "sprint_id": "S018",
       "depends_on": [],
       "project_path": "",
       "created_at": "2026-03-16T23:55:04",
-      "updated_at": "2026-03-16T23:55:04"
+      "updated_at": "2026-03-17T00:04:23"
     },
     {
       "id": "T101",
       "title": "Add kopek display option to formatRUB and frontend validation",
       "description": "1) In amloom/ui/src/lib/ops-api.ts: update formatRUB() to accept optional showKopeks param. Default maximumFractionDigits: 0 for summary cards, but 2 for detailed tables (orders amount, ledger amount, position values). 2) Add basic frontend validation in ops-api.ts fetch functions: warn in console if weight > 1.0, if amount is NaN, if required fields are missing. 3) Handle edge case in TlhPage.tsx where loss=0 (currently always red, should be neutral color for zero).",
-      "status": "new",
+      "status": "done",
       "author": "boss",
       "executor": "frontend_dev",
-      "result": "",
+      "result": "Task T101 complete. Summary: (1) formatRUB showKopeks param: updated formatRUB(value, showKopeks=false) in ops-api.ts -- 0 decimals for summary cards, 2 decimals for detailed tables. Updated 16 call sites across 5 files: orders/page.tsx (4), ledger/page.tsx (1), pnl/page.tsx (6), PositionsTable.tsx (3), tlh/page.tsx (2). (2) Frontend validation warnings: added warnIf helper + 5 validate functions (validatePositions, validateOrders, validateLedgerEntries, validateNav, validateCompliance) called from fetch functions. Console.warn on weight>1.0, NaN amounts, missing required fields. (3) TlhPage loss=0 fix: loss column and loss_pct column now show neutral zinc-500 color when value is 0, red only for actual losses. TypeScript: zero new errors (4 pre-existing Recharts issues unchanged). Deployed to Docker.",
       "sprint_id": "S018",
       "depends_on": [],
       "project_path": "",
       "created_at": "2026-03-16T23:55:08",
-      "updated_at": "2026-03-16T23:55:08"
+      "updated_at": "2026-03-17T00:29:08"
+    },
+    {
+      "id": "T102",
+      "title": "Finalize sprint: Order → Ledger Drill-Down: View All Postings per Trade",
+      "description": "Final task of sprint S019. Depends on all other tasks in the sprint. When all sprint tasks are done — review results and close the sprint.",
+      "status": "new",
+      "author": "boss",
+      "executor": "boss",
+      "result": "",
+      "sprint_id": "S019",
+      "depends_on": [
+        "T103",
+        "T104",
+        "T105",
+        "T106",
+        "T107"
+      ],
+      "is_finalize": true,
+      "created_at": "2026-03-17T00:26:49",
+      "updated_at": "2026-03-17T00:27:19"
+    },
+    {
+      "id": "T103",
+      "title": "Add order_id FK to LedgerEntry model + Alembic migration",
+      "description": "Add optional FK order_id (Integer, ForeignKey('orders.id'), nullable=True) to LedgerEntry in src/domain/models.py. Add relationship: order = relationship('Order', backref='ledger_entries'). Create Alembic migration. IMPORTANT: check known_bugs.md KB-001 about DuplicateObject — no new enums here, but follow the pattern. Also add index on order_id for fast lookups. File: amloom/src/domain/models.py + new migration in amloom/migrations/versions/",
+      "status": "new",
+      "author": "boss",
+      "executor": "python_dev",
+      "result": "",
+      "sprint_id": "S019",
+      "depends_on": [],
+      "project_path": "",
+      "created_at": "2026-03-17T00:26:58",
+      "updated_at": "2026-03-17T00:26:58"
+    },
+    {
+      "id": "T104",
+      "title": "Add GET /ops/orders/{order_id}/ledger endpoint",
+      "description": "Add new endpoint in amloom/src/api/routes/ops.py: GET /ops/orders/{order_id}/ledger. Returns all LedgerEntry rows where order_id=param. Response model: OrderLedgerResponse with fields: order_id, ticker, side, entries: List[LedgerEntryDetail]. Reuse existing LedgerEntryDetail from ops_models.py. Add method get_order_ledger_entries(order_id) to ops_manager.py. Query should join Security for ticker display. Sort by entry_date ASC. If no entries found — return empty list (not 404).",
+      "status": "new",
+      "author": "boss",
+      "executor": "python_dev",
+      "result": "",
+      "sprint_id": "S019",
+      "depends_on": [
+        "T103"
+      ],
+      "project_path": "",
+      "created_at": "2026-03-17T00:27:02",
+      "updated_at": "2026-03-17T00:27:02"
+    },
+    {
+      "id": "T105",
+      "title": "Create trade posting templates: auto-generate ledger entries on order fill",
+      "description": "When an order is filled (status=FILLED), automatically create linked ledger entries with order_id FK set. Create posting template logic in amloom/src/domain/posting_templates.py. For a BUY_EQUITY fill, generate: (1) Securities delivery: Dr 'securities.{ticker}' Cr 'broker.settlement' qty*price, type=BUY_EQUITY (2) Cash payment: Dr 'broker.settlement' Cr 'cash.rub' same amount, type=CASH_PAYMENT (3) Broker commission: Dr 'expenses.broker_commission' Cr 'cash.rub', type=BROKER_COMMISSION (4) Exchange fee: Dr 'expenses.exchange_fee' Cr 'cash.rub', type=EXCHANGE_FEE. Symmetric for SELL_EQUITY. Commission amounts can be configurable (default 0.03% broker, 0.01% exchange). All entries get order_id set.",
+      "status": "new",
+      "author": "boss",
+      "executor": "python_dev",
+      "result": "",
+      "sprint_id": "S019",
+      "depends_on": [
+        "T103"
+      ],
+      "project_path": "",
+      "created_at": "2026-03-17T00:27:07",
+      "updated_at": "2026-03-17T00:27:07"
+    },
+    {
+      "id": "T106",
+      "title": "Add fetchOrderLedger() to ops-api.ts + TypeScript types",
+      "description": "Add to amloom/ui/src/lib/ops-api.ts: (1) New type OrderLedgerResponse { order_id: number, ticker: string, side: string, entries: LedgerEntryDetail[] }. (2) New function fetchOrderLedger(orderId: number): Promise<OrderLedgerResponse> that calls GET /ops/orders/{orderId}/ledger. Use existing LedgerEntryDetail type. Handle errors gracefully (return empty entries on 404).",
+      "status": "new",
+      "author": "boss",
+      "executor": "frontend_dev",
+      "result": "",
+      "sprint_id": "S019",
+      "depends_on": [
+        "T104"
+      ],
+      "project_path": "",
+      "created_at": "2026-03-17T00:27:13",
+      "updated_at": "2026-03-17T00:27:13"
+    },
+    {
+      "id": "T107",
+      "title": "Extend Orders expanded row: add Fills + Postings tabs",
+      "description": "Update amloom/ui/src/app/ops/orders/page.tsx renderExpandedRow to show TWO tabs: 'Fills' (existing fills table) and 'Postings' (new ledger entries table). On tab switch to Postings — call fetchOrderLedger(order.id) and display: entry_date, entry_type_label (Russian), debit_account, credit_account, amount (formatRUB), security ticker. Use simple tab buttons (not a library). Show loading spinner while fetching. Color-code entry types: green for income/receipt, red for expense/payment, neutral for transfers. Show total amounts row at bottom. If no postings — show message 'Проводки по сделке не найдены'.",
+      "status": "new",
+      "author": "boss",
+      "executor": "frontend_dev",
+      "result": "",
+      "sprint_id": "S019",
+      "depends_on": [
+        "T106"
+      ],
+      "project_path": "",
+      "created_at": "2026-03-17T00:27:19",
+      "updated_at": "2026-03-17T00:27:19"
     }
   ],
   "sprints": [
@@ -2267,9 +2365,20 @@
       "created_at": "2026-03-16T23:54:27",
       "updated_at": "2026-03-16T23:54:27",
       "finalize_task_id": "T095"
+    },
+    {
+      "id": "S019",
+      "title": "Order → Ledger Drill-Down: View All Postings per Trade",
+      "description": "Add ability to view all ledger entries (payment, securities delivery, broker/exchange commissions) linked to a specific order. Add order_id FK to LedgerEntry, new API endpoint, and expanded row UI with Fills + Postings tabs.",
+      "status": "active",
+      "ready_to_execute": true,
+      "created_by": "boss",
+      "created_at": "2026-03-17T00:26:49",
+      "updated_at": "2026-03-17T00:27:21",
+      "finalize_task_id": "T102"
     }
   ],
-  "next_id": 102,
-  "next_sprint_id": 19,
+  "next_id": 108,
+  "next_sprint_id": 20,
   "next_bug_id": 34
 }

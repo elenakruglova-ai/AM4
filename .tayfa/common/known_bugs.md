@@ -27,6 +27,26 @@ sa.Column('col', postgresql.ENUM(*VALUES, name='mytype', create_type=False), nul
 
 ---
 
+## KB-002: Frontend Pagination Params Mismatch (limit/offset vs page/page_size)
+
+**Symptom:** Paginated API calls return page 1 data regardless of pagination state; page 2+ never loads. Backend ignores unknown `limit`/`offset` params and uses defaults.
+
+**Root Cause:** Frontend `ops-api.ts` fetch functions used `limit` and `offset` query params, but the backend FastAPI endpoints expect `page` (1-based) and `page_size`. The backend silently ignores unrecognized query params and falls back to defaults (page=1).
+
+**Prevention:** When adding new paginated fetch functions, always check the backend endpoint signature first. Use the `GridParams` interface and `buildGridQS()` helper from `ops-api.ts` which correctly maps to `page`, `page_size`, `sort_by`, `sort_dir`, `search`, `filters`.
+
+```typescript
+// WRONG — backend ignores these params
+fetch(`${API_BASE}/ops/orders?fund_id=${fundId}&limit=${limit}&offset=${offset}`)
+
+// CORRECT — matches backend GridRequest model
+fetch(`${API_BASE}/ops/orders?fund_id=${fundId}&page=${page}&page_size=${pageSize}`)
+```
+
+**Recurred:** 1 time / Sprint S017 (T096) — affected fetchOrders, fetchLedgerEntries, fetchCorporateActions
+
+---
+
 <!--
 FORMAT FOR NEW ENTRIES:
 
